@@ -1,26 +1,513 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Sumi ink on warm parchment */
+  --parchment: #f3eee2;
+  --parchment-deep: #ebe4d2;
+  --ink: #1f1b16;
+  --ink-muted: #6b6358;
+  --ink-faint: #a39786;
+  --vermillion: #a33d2a;
+
+  /* Modular scale (Major Second 1.125) anchored at body 1rem.
+     Sizes here are the canonical values used across the page. */
+  --type-xs:   0.75rem;    /* 12px — colophon, captions   */
+  --type-sm:   0.8125rem;  /* 13px — closing pinyin, hint */
+  --type-md:   0.875rem;   /* 14px — closing gloss        */
+  --type-base: 1rem;       /* 16px — UI default           */
+  --type-lg:   clamp(1.25rem, 2.3vw, 1.5rem);  /* beat prose */
+  --type-xl:   clamp(2.25rem, 5vw, 3.5rem);    /* review h1 */
+  --type-display-en: clamp(4rem, 14vw, 9rem);  /* hero title */
+  --type-display-cjk: clamp(3.75rem, 12vw, 7.5rem); /* closing mark */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--parchment);
+  --color-foreground: var(--ink);
+  --font-serif: var(--font-spectral);
+  --font-cjk: var(--font-noto-serif-tc);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--parchment);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-spectral), "Iowan Old Style", "Apple Garamond",
+    Georgia, serif;
+  /* kern: pair kerning. liga: standard ligatures. dlig: ct/st pairs in
+     Spectral. calt: contextual alternates. onum: old-style numerals
+     (proportional, with descenders) — preferred for editorial prose. */
+  font-feature-settings: "kern" 1, "liga" 1, "dlig" 1, "calt" 1, "onum" 1;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: 1.65;
+  font-weight: 400;
+  /* Tuck opening quotes visually outside the line. Safari + Firefox honor
+     this; Chromium ignores it gracefully. */
+  hanging-punctuation: first last;
+}
+
+::selection {
+  background: var(--vermillion);
+  color: var(--parchment);
+}
+
+/* Standard screen-reader-only utility. Used to expose the parable's alternate
+   names and source context to search engines and assistive tech without
+   adding visible chrome to the page. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Subtle paper texture using layered gradients — no image, no asset */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse at 20% 10%,
+      rgba(180, 150, 100, 0.06) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 80%,
+      rgba(120, 80, 40, 0.05) 0%,
+      transparent 50%
+    );
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero-title {
+  font-weight: 300;
+  font-style: italic;
+  font-size: var(--type-display-en);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.hero-subtitle {
+  margin-top: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--type-sm);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--ink-muted);
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--type-xs);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  opacity: 0.55;
+  animation: drift 3s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 0.4rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-hint { animation: none; }
+}
+
+/* ---------- Story ---------- */
+
+.story {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 6rem 2rem 0;
+}
+
+.beat {
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 0;
+  gap: 2.5rem;
+}
+
+.beat--illustrated {
+  min-height: 90svh;
+}
+
+.beat-illustration {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  display: block;
+}
+
+.beat p {
+  font-size: var(--type-lg);
+  margin: 0;
+  max-width: 34ch;
+  /* `pretty` prevents widows/orphans without forcing equal-length lines —
+     correct for narrative prose. `balance` is for ≤6-line titles. */
+  text-wrap: pretty;
+}
+
+.beat .neighbors,
+.beat .farmer {
+  font-style: italic;
+  color: var(--ink);
+}
+
+.beat .farmer {
+  display: block;
+  margin-top: 1.75rem;
+  color: var(--ink-muted);
+}
+
+.beat .maybe {
+  font-style: italic;
+  color: var(--vermillion);
+  letter-spacing: 0.015em;
+}
+
+/* ---------- Closing ---------- */
+
+.closing {
+  min-height: 90svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 2rem 8rem;
+}
+
+.closing-mark {
+  font-family: var(--font-noto-serif-tc), var(--font-spectral), serif;
+  font-size: var(--type-display-cjk);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+  /* CJK glyphs are visually denser than Latin caps, so they need slightly
+     more tracking to read with the same poise. */
+}
+
+.closing-pinyin {
+  margin-top: 2.5rem;
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--type-sm);
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+}
+
+.closing-gloss {
+  margin-top: 0.5rem;
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--type-md);
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+.closing-origins {
+  margin-top: 4rem;
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--type-xs);
+  letter-spacing: 0.22em;
+  text-transform: lowercase;
+  color: var(--ink-faint);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-faint) 35%, transparent);
+  padding-bottom: 2px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.closing-origins:hover {
+  color: var(--ink-muted);
+  border-color: var(--ink-muted);
+}
+
+/* ---------- /origins page ---------- */
+
+main.origins {
+  position: relative;
+  z-index: 1;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 6rem 2rem 6rem;
+}
+
+.origins header {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.origins h1 {
+  font-weight: 300;
+  font-style: italic;
+  font-size: var(--type-xl);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0 0 1.25rem;
+  color: var(--ink);
+}
+
+.origins-sub {
+  margin: 0;
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--type-sm);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--ink-muted);
+}
+
+.origins section {
+  margin-bottom: 2.75rem;
+}
+
+.origins section p {
+  font-size: var(--type-base);
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+.origins section p:last-child {
+  margin-bottom: 0;
+}
+
+.origins blockquote {
+  margin: 1.75rem 0 1rem;
+  padding: 0;
+  font-family: var(--font-noto-serif-tc), var(--font-spectral), serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.origins-gloss {
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: var(--type-sm) !important;
+}
+
+.origins :where([lang="zh-Hant"]) {
+  font-family: var(--font-noto-serif-tc), var(--font-spectral), serif;
+}
+
+.origins-nav {
+  margin-top: 5rem;
+  text-align: center;
+}
+
+.origins-nav a {
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--type-sm);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--ink-faint);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-faint) 30%, transparent);
+  padding-bottom: 2px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.origins-nav a:hover {
+  color: var(--ink-muted);
+  border-color: var(--ink-muted);
+}
+
+/* ---------- Scroll-driven reveal (progressive enhancement) ---------- */
+
+@supports (animation-timeline: view()) {
+  .beat,
+  .closing > * {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    animation: rise linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @supports (animation-timeline: view()) {
+    .beat,
+    .closing > * {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+}
+
+/* ---------- /review page (internal) ---------- */
+
+.review {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+.review-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.review-head h1 {
+  font-weight: 300;
+  font-style: italic;
+  font-size: var(--type-xl);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+
+.review-head p {
+  color: var(--ink-muted);
+  font-style: italic;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 2.5rem;
+}
+
+.review-cell {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.review-cell img,
+.compare-cell img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Opt-in multiply for comparison */
+.review-cell img.multiply,
+.compare-cell img.multiply {
+  mix-blend-mode: multiply;
+}
+
+/* ---------- /review compare grid ---------- */
+
+.compare-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  margin-bottom: 5rem;
+}
+
+.compare-row h2 {
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.25rem;
+  color: var(--ink-muted);
+  margin: 0 0 1.5rem;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.compare-cells {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.compare-cell {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.compare-cell figcaption {
+  font-style: italic;
+  font-size: var(--type-md);
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  margin: 3rem 0 4rem;
+}
+
+.review-cell figcaption {
+  font-style: italic;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  font-size: var(--type-md);
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.review-cell .dot {
+  opacity: 0.5;
 }

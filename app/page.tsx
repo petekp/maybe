@@ -1,65 +1,162 @@
 import Image from "next/image";
 
+function Illustration({ src, alt }: { src: string; alt: string }) {
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={1024}
+      height={1024}
+      className="beat-illustration"
+    />
+  );
+}
+
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <aside className="sr-only">
+        <h2>About this parable</h2>
+        <p>
+          This page presents a modern English retelling of the classic
+          Taoist parable variously known as “Maybe yes, maybe no,” “Maybe
+          so, maybe not,” “The farmer and the horse,” “The Taoist farmer,”
+          “Sai Weng’s horse,” or by its Chinese name 塞翁失馬 (Sai Weng
+          shi ma — “Sai Weng lost his horse”). The conceptual root of the
+          parable is chapter 58 of the Daodejing, where misfortune and
+          fortune are described as folding into each other. Its earliest
+          extant narrative form appears in chapter 18 of the Huainanzi, a
+          Han-dynasty compendium presented at court around 139 BCE. The
+          “Chinese farmer” and the refrain “Maybe” are a 20th-century
+          English retelling, most associated with Alan Watts; this page
+          sits in that retelling lineage. It illustrates a central Taoist
+          principle: that no single event can be judged good or bad on its
+          own.
+        </p>
+      </aside>
+
+      <section className="hero">
+        <div>
+          <h1 className="hero-title">Maybe</h1>
+          <p className="hero-subtitle">a taoist parable</p>
+        </div>
+        <span className="hero-scroll-hint" aria-hidden="true">
+          ↓ scroll
+        </span>
+      </section>
+
+      <article className="story">
+        <section className="beat beat--illustrated">
+          <Illustration
+            src="/illustrations/01-farmer.png"
+            alt="Sumi-e ink brushwork of an old stooped man with a long staff"
+          />
+          <p>
+            There was once an old man who lived on the edge of the frontier.
           </p>
+        </section>
+
+        <section className="beat beat--illustrated">
+          <Illustration
+            src="/illustrations/02-horse.png"
+            alt="Sumi-e ink brushwork of a single horse mid-gallop"
+          />
+          <p>One day, his horse ran away.</p>
+        </section>
+
+        <section className="beat">
+          <p>
+            <span className="neighbors">
+              &ldquo;Such bad luck,&rdquo; the neighbors said.
+            </span>
+            <span className="farmer">
+              &ldquo;<span className="maybe">Maybe</span>,&rdquo; the old man
+              replied.
+            </span>
+          </p>
+        </section>
+
+        <section className="beat beat--illustrated">
+          <Illustration
+            src="/illustrations/03-many-horses.png"
+            alt="Sumi-e ink brushwork of three horses moving together as a small herd"
+          />
+          <p>
+            The next morning, the horse returned — bringing with it three wild
+            horses.
+          </p>
+        </section>
+
+        <section className="beat">
+          <p>
+            <span className="neighbors">
+              &ldquo;How wonderful,&rdquo; the neighbors exclaimed.
+            </span>
+            <span className="farmer">
+              &ldquo;<span className="maybe">Maybe</span>,&rdquo; said the old
+              man.
+            </span>
+          </p>
+        </section>
+
+        <section className="beat beat--illustrated">
+          <Illustration
+            src="/illustrations/04-falling-son.png"
+            alt="Sumi-e ink brushwork of a figure mid-fall from a rearing horse"
+          />
+          <p>
+            The following day, his son tried to ride one of the wild horses. He
+            was thrown, and broke his leg.
+          </p>
+        </section>
+
+        <section className="beat">
+          <p>
+            <span className="neighbors">
+              &ldquo;What misfortune,&rdquo; said the neighbors.
+            </span>
+            <span className="farmer">
+              &ldquo;<span className="maybe">Maybe</span>,&rdquo; answered the
+              old man.
+            </span>
+          </p>
+        </section>
+
+        <section className="beat beat--illustrated">
+          <Illustration
+            src="/illustrations/05-officials.png"
+            alt="Sumi-e ink brushwork of a column of military officials with conical hats and tall spears"
+          />
+          <p>
+            The day after, military officials came to draft young men into the
+            army. Seeing the son&rsquo;s broken leg, they passed him by.
+          </p>
+        </section>
+
+        <section className="beat">
+          <p>
+            <span className="neighbors">
+              &ldquo;How fortunate,&rdquo; the neighbors said.
+            </span>
+            <span className="farmer">
+              &ldquo;<span className="maybe">Maybe</span>,&rdquo; said the old
+              man.
+            </span>
+          </p>
+        </section>
+      </article>
+
+      <section className="closing">
+        <div className="closing-mark" lang="zh-Hant">
+          未必
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <div className="closing-pinyin">wèi bì</div>
+        <div className="closing-gloss">not necessarily</div>
+        <a className="closing-origins" href="/origins">
+          on origins
+        </a>
+      </section>
+
+    </main>
   );
 }

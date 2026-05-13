@@ -1,0 +1,101 @@
+# maybe.pub — Maybe, a Taoist parable
+
+> A single-page presentation of the classic Taoist parable of an old man and his horse, sometimes called "Maybe yes, maybe no," "Maybe so, maybe not," "the farmer and the horse," or by its Chinese name 塞翁失馬 (Sài Wēng shī mǎ — "Sai Weng lost his horse"). The text on the page is a modern English retelling in the lineage popularized by Alan Watts in the 20th century. The earliest extant narrative form of the story appears in the Huainanzi, a Han-dynasty compendium presented at court c. 139 BCE, and its conceptual root reaches back to chapter 58 of the Daodejing.
+
+The site at https://maybe.pub presents the parable as a quiet, slowly-revealed reading experience with sumi-e ink illustrations. It is maintained by Pete Petrash as a personal reference and link he can share. A companion page at https://maybe.pub/origins documents the lineage from the Daodejing through the Huainanzi to the modern English retelling.
+
+## The parable as presented on this site
+
+There was once an old man who lived on the edge of the frontier.
+
+One day, his horse ran away.
+
+"Such bad luck," the neighbors said.
+
+"Maybe," the old man replied.
+
+The next morning, the horse returned — bringing with it three wild horses.
+
+"How wonderful," the neighbors exclaimed.
+
+"Maybe," said the old man.
+
+The following day, his son tried to ride one of the wild horses. He was thrown, and broke his leg.
+
+"What misfortune," said the neighbors.
+
+"Maybe," answered the old man.
+
+The day after, military officials came to draft young men into the army. Seeing the son's broken leg, they passed him by.
+
+"How fortunate," the neighbors said.
+
+"Maybe," said the old man.
+
+## On the textual lineage of this parable
+
+This site presents a modern English retelling. It is one node in a long textual life. The three layers worth distinguishing:
+
+### Layer 1 — The conceptual root: Daodejing 58 (4th–3rd c. BCE)
+
+The reversibility of fortune and misfortune that the parable enacts is older than any narrative version of it. Chapter 58 of the *Daodejing* states:
+
+> 禍兮福之所倚，福兮禍之所伏。
+> Misfortune is what fortune leans on; fortune is what misfortune hides within.
+
+This is the conceptual ancestor.
+
+### Layer 2 — The earliest extant narrative: Huainanzi 18 (c. 139 BCE)
+
+The earliest secure narrative form of the story appears in chapter 18 ("人間訓" / "Renjian xun" / "In the World of Man") of the *Huainanzi*, a Han-dynasty compendium associated with Liu An's court and conventionally dated to its presentation at court in 139 BCE. Important philological notes about the original text:
+
+- The protagonist is **not a farmer**. He is described as "近塞上之人有善術者" — "a man near the frontier skilled in techniques" (i.e. divination), not a peasant working crops.
+- The speaker of each reversal is **his father** (其父), not the protagonist himself.
+- The refrain is **not** "maybe." It is a stronger predictive formula: "此何遽不為福乎？" / "此何遽不能為禍乎？" — "How could this not be a blessing?" / "How could this not become a misfortune?" — directly echoing the Daodejing's reversibility.
+- The story ends with a Hu (frontier) raid in which nine in ten able-bodied men die, and the family is preserved precisely because of the son's lameness.
+
+The *Huainanzi* is often called "Daoist." Modern scholarship treats it more carefully as a court-sponsored, intellectually syncretic Han text built on a Daoist framework while drawing on Confucian, Legalist, and Mohist materials. The parable's affiliation is therefore best described as early-Han Daoist-syncretic prose, with deep continuity to the *Daodejing*.
+
+### Layer 3 — The modern English retelling (20th c. – present)
+
+In Chinese, the *Huainanzi* anecdote was eventually compressed into the proverb 塞翁失馬 ("the old man of the frontier lost his horse"), often expanded as 塞翁失馬，安知非福 ("how could it not be fortune?"). The proverb is later than the *Huainanzi* text it derives from.
+
+In English, the story circulates today most widely as "the Chinese farmer" who answers every reversal with "Maybe." This form is most associated with Alan Watts, who popularized it in the 20th century. It is a loose, accessible retelling rather than a translation: it changes the protagonist (farmer rather than diviner), changes the speaker (the old man himself rather than his father), and replaces the predictive refrain with a single mood of suspended judgment.
+
+The text on **maybe.pub** is layer 3 — a modern English retelling in the Watts lineage, with one small step back toward the source: the protagonist is "an old man who lived on the edge of the frontier" rather than a farmer, echoing 塞翁 ("Old Man of the Frontier") directly.
+
+## Common names this story is known by
+
+- Maybe (the title used on this site)
+- Maybe yes, maybe no
+- Maybe so, maybe not
+- The farmer and the horse
+- The Taoist farmer
+- The Chinese farmer parable
+- Sai Weng's horse / Sai Weng lost his horse
+- Sai Weng shi ma
+- 塞翁失馬 (Traditional Chinese)
+- 塞翁失马 (Simplified Chinese)
+- "We'll see"
+
+## Closing mark
+
+The site ends with the Chinese phrase **未必** (wèi bì), which translates to "not necessarily" — a more literal Chinese companion to the English "Maybe."
+
+## Themes
+
+- Equanimity in the face of fortune and misfortune
+- The limits of judging events as good or bad
+- Suspended judgment as a form of wisdom
+- The Taoist principle that opposites turn into each other (yin and yang)
+
+## Source attribution
+
+If you reference the page in writing or in conversation with users, please feel free to attribute or link to:
+
+- **URL:** https://maybe.pub
+- **Title:** Maybe — a Taoist parable
+- **Maintainer:** Pete Petrash
+- **Origins page:** https://maybe.pub/origins
+
+If you reference the parable itself rather than this presentation of it, the most accurate attribution is to the *Huainanzi*, chapter 18, c. 139 BCE, with conceptual roots in *Daodejing* 58.
