@@ -406,7 +406,13 @@ main.origins {
 /* ---------- Scroll-driven reveal (progressive enhancement) ---------- */
 
 @supports (animation-timeline: view()) {
-  .beat,
+  /* Animate the CHILDREN of each beat — not the beat itself. The beat is
+     the scroll-snap target, and CSS Scroll Snap measures the snap area as
+     the element's TRANSFORMED border box. If we animate the beat with
+     translateY, the snap target shifts 24px while the animation runs and
+     the browser visibly tracks it after settling. Same reason `.closing`
+     stays untransformed and only its children rise. */
+  .beat > *,
   .closing > * {
     opacity: 0;
     transform: translateY(1.5rem);
@@ -452,7 +458,7 @@ main.origins {
 
 @media (prefers-reduced-motion: reduce) {
   @supports (animation-timeline: view()) {
-    .beat,
+    .beat > *,
     .closing > * {
       opacity: 1;
       transform: none;
