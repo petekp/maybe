@@ -150,8 +150,10 @@ export default function Home() {
         <div className="closing-mark" lang="zh-Hant">
           未必
         </div>
-        <div className="closing-pinyin">wèi bì</div>
-        <div className="closing-gloss">not necessarily</div>
+        <div className="closing-subtitle">
+          <div className="closing-pinyin">wèi bì</div>
+          <div className="closing-gloss">not necessarily</div>
+        </div>
         <a className="closing-origins" href="/origins">
           on origins
         </a>

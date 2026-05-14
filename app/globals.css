@@ -19,8 +19,8 @@
   --type-base: 1rem;       /* 16px — UI default           */
   --type-lg:   clamp(1.25rem, 2.3vw, 1.5rem);  /* beat prose */
   --type-xl:   clamp(2.25rem, 5vw, 3.5rem);    /* review h1 */
-  --type-display-en: clamp(4rem, 14vw, 9rem);  /* hero title */
-  --type-display-cjk: clamp(3.75rem, 12vw, 7.5rem); /* closing mark */
+  --type-display-en: clamp(5rem, 28vw, 22rem); /* hero title — bookend with closing 未必 */
+  --type-display-cjk: clamp(7rem, 40vw, 28rem); /* closing mark — striking */
 }
 
 @theme inline {
@@ -28,6 +28,15 @@
   --color-foreground: var(--ink);
   --font-serif: var(--font-spectral);
   --font-cjk: var(--font-noto-serif-tc);
+}
+
+html {
+  /* iOS-style pagination via native scroll + CSS snap.
+     `mandatory` + `scroll-snap-stop: always` (on the page sections below)
+     means every gesture stops at the next page — one swipe = one page,
+     no skipping, no in-between settling. Combined with the browser's
+     native scroll handling we keep drag-along trackpad/touch feel. */
+  scroll-snap-type: y mandatory;
 }
 
 html,
@@ -108,6 +117,8 @@ main {
   place-items: center;
   text-align: center;
   padding: 2rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .hero-title {
@@ -116,9 +127,11 @@ main {
   font-size: var(--type-display-en);
   letter-spacing: -0.02em;
   line-height: 1;
-  color: var(--ink);
+  color: var(--vermillion);
   margin: 0;
   text-wrap: balance;
+  /* Vermillion + large fluid scale matches the closing 未必 — the title
+     and the closing mark frame the parable as bookends. */
 }
 
 .hero-subtitle {
@@ -151,6 +164,11 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll-hint { animation: none; }
+  /* Disable snap entirely for users who opt out of motion — snap-driven
+     viewport jumps can cause vestibular discomfort. */
+  html {
+    scroll-snap-type: none;
+  }
 }
 
 /* ---------- Story ---------- */
@@ -158,11 +176,11 @@ main {
 .story {
   max-width: 38rem;
   margin: 0 auto;
-  padding: 6rem 2rem 0;
+  padding: 0 2rem;
 }
 
 .beat {
-  min-height: 70svh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -170,10 +188,8 @@ main {
   text-align: center;
   padding: 4rem 0;
   gap: 2.5rem;
-}
-
-.beat--illustrated {
-  min-height: 90svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .beat-illustration {
@@ -213,63 +229,85 @@ main {
 /* ---------- Closing ---------- */
 
 .closing {
-  min-height: 90svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  min-height: 100svh;
+  position: relative;
+  padding: 4rem 2rem;
   text-align: center;
-  padding: 4rem 2rem 8rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
+/* The 未必 mark sits at the true vertical center of the viewport. Subtitle
+   and origins link are anchored from this center / from the bottom rather
+   than flowing in normal column order — this keeps the mark visually
+   centered no matter how much chrome sits below it. */
+
 .closing-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   font-family: var(--font-noto-serif-tc), var(--font-spectral), serif;
   font-size: var(--type-display-cjk);
   font-weight: 300;
   line-height: 1;
-  color: var(--ink);
+  color: var(--vermillion);
   letter-spacing: 0.08em;
+  white-space: nowrap;
   /* CJK glyphs are visually denser than Latin caps, so they need slightly
-     more tracking to read with the same poise. */
+     more tracking to read with the same poise. Vermillion echoes every
+     "Maybe" through the parable — 未必 is the Chinese counterpart. */
+}
+
+.closing-subtitle {
+  position: absolute;
+  /* Sit just under the mark — calc keeps a 2.5rem gap regardless of how
+     large the fluid CJK type scales. */
+  top: calc(50% + var(--type-display-cjk) / 2 + 2.5rem);
+  left: 0;
+  right: 0;
+  padding: 0 2rem;
 }
 
 .closing-pinyin {
-  margin-top: 2.5rem;
   font-style: italic;
   font-weight: 300;
-  font-size: var(--type-sm);
+  font-size: var(--type-base);
   letter-spacing: 0.22em;
   color: var(--ink-muted);
 }
 
 .closing-gloss {
-  margin-top: 0.5rem;
+  margin: 0.6rem auto 0;
   font-style: italic;
   font-weight: 300;
-  font-size: var(--type-md);
+  font-size: var(--type-base);
   letter-spacing: 0.04em;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   max-width: 28ch;
   text-wrap: balance;
 }
 
 .closing-origins {
-  margin-top: 4rem;
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
   font-style: italic;
-  font-weight: 300;
-  font-size: var(--type-xs);
+  font-weight: 400;
+  font-size: var(--type-sm);
   letter-spacing: 0.22em;
   text-transform: lowercase;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink-faint) 35%, transparent);
-  padding-bottom: 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-muted) 60%, transparent);
+  padding-bottom: 4px;
   transition: color 0.3s ease, border-color 0.3s ease;
 }
 
 .closing-origins:hover {
-  color: var(--ink-muted);
-  border-color: var(--ink-muted);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 /* ---------- /origins page ---------- */
@@ -376,12 +414,39 @@ main.origins {
     animation-timeline: view();
     animation-range: entry 0% entry 55%;
   }
+
+  /* The closing mark and origins link are absolutely centered with their
+     own translate. Override so the rise animation keeps that centering
+     intact instead of clobbering it with a plain translateY. */
+  .closing-mark {
+    transform: translate(-50%, calc(-50% + 1.5rem));
+    animation-name: rise-mark;
+  }
+
+  .closing-origins {
+    transform: translate(-50%, 1.5rem);
+    animation-name: rise-origins;
+  }
 }
 
 @keyframes rise {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes rise-mark {
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes rise-origins {
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
   }
 }
 
@@ -392,6 +457,13 @@ main.origins {
       opacity: 1;
       transform: none;
       animation: none;
+    }
+    /* Restore the centering transforms that `transform: none` above wiped. */
+    .closing-mark {
+      transform: translate(-50%, -50%);
+    }
+    .closing-origins {
+      transform: translateX(-50%);
     }
   }
 }
