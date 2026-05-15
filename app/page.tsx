@@ -1,7 +1,15 @@
 import Image from "next/image";
 import SnapToggle from "./SnapToggle";
 
-function Illustration({ src, alt }: { src: string; alt: string }) {
+function Illustration({
+  src,
+  alt,
+  priority,
+}: {
+  src: string;
+  alt: string;
+  priority?: boolean;
+}) {
   return (
     <Image
       src={src}
@@ -9,6 +17,7 @@ function Illustration({ src, alt }: { src: string; alt: string }) {
       width={1024}
       height={1024}
       className="beat-illustration"
+      priority={priority}
     />
   );
 }
@@ -42,6 +51,7 @@ export default function Home() {
           <Illustration
             src="/illustrations/01-farmer.png"
             alt="Sumi-e ink brushwork of an old stooped man with a long staff"
+            priority
           />
           <p>
             There was once an old man who lived on the edge of the frontier.
