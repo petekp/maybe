@@ -8,7 +8,9 @@
     "start": "next start"
   },
   "dependencies": {
+    "agentation": "^3.0.2",
     "next": "16.2.6",
+    "portless": "^0.13.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -20,5 +22,6 @@
     "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
-  }
+  },
+  "packageManager": "npm@11.14.1"
 }

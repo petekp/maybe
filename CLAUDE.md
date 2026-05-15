@@ -9,11 +9,10 @@ reference link.
 ## Aesthetic — non-negotiable
 
 - Sumi ink (`#1f1b16`) on warm parchment (`#f3eee2`). No pure black, no pure white.
-- Faded vermillion (`#a33d2a`) is the ONLY accent color. Used for the
-  hero title "Maybe" (`.hero-title`), the word "Maybe" inside the parable
-  (`.maybe`), and the closing 未必 (`.closing-mark`) — the title and 未必
-  are bookends framing every "Maybe" between. Do not introduce it
-  elsewhere.
+- Faded vermillion (`#a33d2a`) is the ONLY accent color. Reserved for the
+  closing 未必 (`.closing-mark`). Do not introduce it elsewhere — every
+  "Maybe" in the parable stays in ink, and 未必 lands as the single bloom
+  of color at the end.
 - No seals on illustrations. The post-processor strips them — keep it that way.
 - Restraint is the design: ample negative space, no chrome, no decoration.
 - 5 illustrations on narrative beats; dialogue beats stay text-only.

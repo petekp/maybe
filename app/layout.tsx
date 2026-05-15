@@ -111,7 +111,7 @@ const structuredData = {
   isAccessibleForFree: true,
   isFamilyFriendly: true,
   datePublished: "2026-05-12",
-  dateModified: "2026-05-13",
+  dateModified: "2026-05-14",
   genre: ["Parable", "Folk wisdom", "Taoism", "Philosophy"],
   keywords: ALTERNATE_NAMES.join(", "),
   about: [

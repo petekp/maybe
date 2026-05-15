@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SnapToggle from "./SnapToggle";
 
 function Illustration({ src, alt }: { src: string; alt: string }) {
   return (
@@ -15,8 +16,9 @@ function Illustration({ src, alt }: { src: string; alt: string }) {
 export default function Home() {
   return (
     <main>
+      <SnapToggle />
       <aside className="sr-only">
-        <h2>About this parable</h2>
+        <h1>Maybe — a Taoist parable</h1>
         <p>
           This page presents a modern English retelling of the classic
           Taoist parable variously known as “Maybe yes, maybe no,” “Maybe
@@ -34,16 +36,6 @@ export default function Home() {
           own.
         </p>
       </aside>
-
-      <section className="hero">
-        <div>
-          <h1 className="hero-title">Maybe</h1>
-          <p className="hero-subtitle">a taoist parable</p>
-        </div>
-        <span className="hero-scroll-hint" aria-hidden="true">
-          ↓ scroll
-        </span>
-      </section>
 
       <article className="story">
         <section className="beat beat--illustrated">
@@ -70,8 +62,7 @@ export default function Home() {
               &ldquo;Such bad luck,&rdquo; the neighbors said.
             </span>
             <span className="farmer">
-              &ldquo;<span className="maybe">Maybe</span>,&rdquo; the old man
-              replied.
+              &ldquo;Maybe,&rdquo; the old man replied.
             </span>
           </p>
         </section>
@@ -82,8 +73,8 @@ export default function Home() {
             alt="Sumi-e ink brushwork of three horses moving together as a small herd"
           />
           <p>
-            The next morning, the horse returned — bringing with it three wild
-            horses.
+            The next morning, the horse returned&nbsp;— bringing with it
+            three wild horses.
           </p>
         </section>
 
@@ -93,8 +84,7 @@ export default function Home() {
               &ldquo;How wonderful,&rdquo; the neighbors exclaimed.
             </span>
             <span className="farmer">
-              &ldquo;<span className="maybe">Maybe</span>,&rdquo; said the old
-              man.
+              &ldquo;Maybe,&rdquo; said the old man.
             </span>
           </p>
         </section>
@@ -116,8 +106,7 @@ export default function Home() {
               &ldquo;What misfortune,&rdquo; said the neighbors.
             </span>
             <span className="farmer">
-              &ldquo;<span className="maybe">Maybe</span>,&rdquo; answered the
-              old man.
+              &ldquo;Maybe,&rdquo; answered the old man.
             </span>
           </p>
         </section>
@@ -139,8 +128,7 @@ export default function Home() {
               &ldquo;How fortunate,&rdquo; the neighbors said.
             </span>
             <span className="farmer">
-              &ldquo;<span className="maybe">Maybe</span>,&rdquo; said the old
-              man.
+              &ldquo;Maybe,&rdquo; said the old man.
             </span>
           </p>
         </section>
@@ -151,14 +139,69 @@ export default function Home() {
           未必
         </div>
         <div className="closing-subtitle">
-          <div className="closing-pinyin">wèi bì</div>
-          <div className="closing-gloss">not necessarily</div>
+          <span className="closing-pinyin">wèi bì</span>
+          <span className="closing-sep" aria-hidden="true">·</span>
+          <span className="closing-gloss">not necessarily</span>
         </div>
-        <a className="closing-origins" href="/origins">
-          on origins
-        </a>
       </section>
 
+      <section className="origins" id="origins">
+        <header>
+          <h2>lineage</h2>
+        </header>
+
+        <section>
+          <p>
+            The parable is older than its English retellings. Its conceptual
+            root is chapter 58 of the <em>Daodejing</em>:
+          </p>
+          <blockquote lang="zh-Hant">
+            禍兮福之所倚，福兮禍之所伏。
+          </blockquote>
+          <p className="origins-gloss">
+            <em>
+              Misfortune is what fortune leans on; fortune is what misfortune
+              hides within.
+            </em>
+          </p>
+        </section>
+
+        <section>
+          <p>
+            The earliest extant narrative form appears in chapter 18
+            (<span lang="zh-Hant">人間訓</span>) of the <em>Huainanzi</em>, a
+            Han-dynasty compendium presented at court around 139 BCE. In that
+            text the protagonist is &ldquo;a man near the frontier skilled in
+            techniques&rdquo;
+            (<span lang="zh-Hant">近塞上之人有善術者</span>), and the speaker
+            of each reversal is his father. The refrain is not
+            &ldquo;maybe&rdquo; but a stronger predictive formula —{" "}
+            <em>how could this not be a blessing?</em> — echoing the{" "}
+            <em>Daodejing</em>.
+          </p>
+        </section>
+
+        <section>
+          <p>
+            In Chinese the anecdote was later compressed into the proverb{" "}
+            <span lang="zh-Hant">塞翁失馬</span> (&ldquo;the old man of the
+            frontier lost his horse&rdquo;), often expanded as{" "}
+            <span lang="zh-Hant">塞翁失馬，安知非福</span>. The proverb is
+            later than the <em>Huainanzi</em> text itself.
+          </p>
+        </section>
+
+        <section>
+          <p>
+            The &ldquo;Chinese farmer&rdquo; who answers &ldquo;maybe&rdquo;
+            is a 20th-century English retelling, most associated with Alan
+            Watts. This page sits in that lineage — accessible, modern,
+            looser than the Han original — with one small step back toward
+            the source: an old man near the frontier rather than a farmer,
+            echoing <span lang="zh-Hant">塞翁</span>.
+          </p>
+        </section>
+      </section>
     </main>
   );
 }

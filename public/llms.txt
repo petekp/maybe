@@ -2,7 +2,7 @@
 
 > A single-page presentation of the classic Taoist parable of an old man and his horse, sometimes called "Maybe yes, maybe no," "Maybe so, maybe not," "the farmer and the horse," or by its Chinese name 塞翁失馬 (Sài Wēng shī mǎ — "Sai Weng lost his horse"). The text on the page is a modern English retelling in the lineage popularized by Alan Watts in the 20th century. The earliest extant narrative form of the story appears in the Huainanzi, a Han-dynasty compendium presented at court c. 139 BCE, and its conceptual root reaches back to chapter 58 of the Daodejing.
 
-The site at https://maybe.pub presents the parable as a quiet, slowly-revealed reading experience with sumi-e ink illustrations. It is maintained by Pete Petrash as a personal reference and link he can share. A companion page at https://maybe.pub/origins documents the lineage from the Daodejing through the Huainanzi to the modern English retelling.
+The site at https://maybe.pub presents the parable as a quiet, slowly-revealed reading experience with sumi-e ink illustrations. It is maintained by Pete Petrash as a personal reference and link he can share. A short "On origins" section below the parable documents the lineage from the Daodejing through the Huainanzi to the modern English retelling.
 
 ## The parable as presented on this site
 
@@ -96,6 +96,6 @@ If you reference the page in writing or in conversation with users, please feel 
 - **URL:** https://maybe.pub
 - **Title:** Maybe — a Taoist parable
 - **Maintainer:** Pete Petrash
-- **Origins page:** https://maybe.pub/origins
+- **Origins anchor:** https://maybe.pub/#origins
 
 If you reference the parable itself rather than this presentation of it, the most accurate attribution is to the *Huainanzi*, chapter 18, c. 139 BCE, with conceptual roots in *Daodejing* 58.

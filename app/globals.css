@@ -17,10 +17,10 @@
   --type-sm:   0.8125rem;  /* 13px — closing pinyin, hint */
   --type-md:   0.875rem;   /* 14px — closing gloss        */
   --type-base: 1rem;       /* 16px — UI default           */
-  --type-lg:   clamp(1.25rem, 2.3vw, 1.5rem);  /* beat prose */
+  --type-prose: clamp(1.1875rem, 1.6vw, 1.375rem); /* 19→22px — origins body; bridges base and lg so end-matter reads considered, not footnoted */
+  --type-lg:   clamp(1.4375rem, 2.6vw, 1.875rem); /* beat prose — generous so it holds weight beside the ink illustrations */
   --type-xl:   clamp(2.25rem, 5vw, 3.5rem);    /* review h1 */
-  --type-display-en: clamp(5rem, 28vw, 22rem); /* hero title — bookend with closing 未必 */
-  --type-display-cjk: clamp(7rem, 40vw, 28rem); /* closing mark — striking */
+  --type-display-cjk: clamp(6rem, 26vw, 18rem); /* closing mark — the page's single display moment; CJK glyphs are visually denser than Latin, so 18rem reads with the same poise that 22rem would in italic Spectral */
 }
 
 @theme inline {
@@ -31,11 +31,15 @@
 }
 
 html {
-  /* iOS-style pagination via native scroll + CSS snap.
-     `mandatory` + `scroll-snap-stop: always` (on the page sections below)
-     means every gesture stops at the next page — one swipe = one page,
-     no skipping, no in-between settling. Combined with the browser's
-     native scroll handling we keep drag-along trackpad/touch feel. */
+  /* iOS-style pagination via native scroll + CSS snap. `mandatory` gives
+     the carousel commit/snap-back feel: cross a threshold mid-beat and
+     you land on the next; fall short and inertia returns you to the
+     current beat. `proximity` lets you rest between snap points, which
+     is wrong for this page — it killed the page-turn feel.
+     The origins section below the closing is NOT a snap target, and
+     mandatory would pull you back to closing while reading it. A small
+     client component (app/SnapToggle.tsx) flips this to `none` once the
+     viewport is past the closing so origins reads as free prose. */
   scroll-snap-type: y mandatory;
 }
 
@@ -108,67 +112,18 @@ main {
   z-index: 1;
 }
 
-/* ---------- Hero ---------- */
-
-.hero {
-  position: relative;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 2rem;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-.hero-title {
-  font-weight: 300;
-  font-style: italic;
-  font-size: var(--type-display-en);
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: var(--vermillion);
-  margin: 0;
-  text-wrap: balance;
-  /* Vermillion + large fluid scale matches the closing 未必 — the title
-     and the closing mark frame the parable as bookends. */
-}
-
-.hero-subtitle {
-  margin-top: 1.5rem;
-  font-style: italic;
-  font-weight: 300;
-  font-size: var(--type-sm);
-  letter-spacing: 0.14em;
-  text-transform: lowercase;
-  color: var(--ink-muted);
-}
-
-.hero-scroll-hint {
-  position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: var(--type-xs);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  opacity: 0.55;
-  animation: drift 3s ease-in-out infinite;
-}
-
-@keyframes drift {
-  0%, 100% { transform: translate(-50%, 0); }
-  50% { transform: translate(-50%, 0.4rem); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-scroll-hint { animation: none; }
   /* Disable snap entirely for users who opt out of motion — snap-driven
      viewport jumps can cause vestibular discomfort. */
   html {
     scroll-snap-type: none;
+    scroll-behavior: auto;
   }
+}
+
+html {
+  /* Smooth anchor scrolling for the closing → origins link. */
+  scroll-behavior: smooth;
 }
 
 /* ---------- Story ---------- */
@@ -186,15 +141,18 @@ main {
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 4rem 0;
-  gap: 2.5rem;
+  /* Asymmetric padding nudges the block above geometric center — illustrated
+     beats carry their visual mass at the top, so a true-center placement
+     reads as top-heavy. The extra padding-bottom counterweights it. */
+  padding: 4rem 0 7rem;
+  gap: 1.5rem;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
 
 .beat-illustration {
   width: 100%;
-  max-width: 22rem;
+  max-width: 26rem;
   height: auto;
   display: block;
 }
@@ -202,10 +160,17 @@ main {
 .beat p {
   font-size: var(--type-lg);
   margin: 0;
-  max-width: 34ch;
+  max-width: 38ch;
   /* `pretty` prevents widows/orphans without forcing equal-length lines —
      correct for narrative prose. `balance` is for ≤6-line titles. */
   text-wrap: pretty;
+}
+
+/* Dialogue beats are short complete sentences ("How wonderful," / "Maybe.").
+   The narrative measure (38ch) wraps them awkwardly mid-line — give them
+   more room so each utterance lands on a single line. */
+.beat:not(.beat--illustrated) p {
+  max-width: 44ch;
 }
 
 .beat .neighbors,
@@ -220,104 +185,73 @@ main {
   color: var(--ink-muted);
 }
 
-.beat .maybe {
-  font-style: italic;
-  color: var(--vermillion);
-  letter-spacing: 0.015em;
-}
-
 /* ---------- Closing ---------- */
 
 .closing {
   min-height: 100svh;
   position: relative;
-  padding: 4rem 2rem;
+  padding: 4rem 2rem 7rem;
   text-align: center;
   scroll-snap-align: start;
   scroll-snap-stop: always;
+  /* Mark + subtitle flow together as a centered column. The origins link
+     stays absolutely anchored to the bottom edge so it doesn't push the
+     bookend pair off center. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
 }
 
-/* The 未必 mark sits at the true vertical center of the viewport. Subtitle
-   and origins link are anchored from this center / from the bottom rather
-   than flowing in normal column order — this keeps the mark visually
-   centered no matter how much chrome sits below it. */
-
 .closing-mark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   font-family: var(--font-noto-serif-tc), var(--font-spectral), serif;
   font-size: var(--type-display-cjk);
   font-weight: 300;
-  line-height: 1;
+  line-height: 0.9;
   color: var(--vermillion);
   letter-spacing: 0.08em;
   white-space: nowrap;
+  margin: 0;
   /* CJK glyphs are visually denser than Latin caps, so they need slightly
      more tracking to read with the same poise. Vermillion echoes every
      "Maybe" through the parable — 未必 is the Chinese counterpart. */
 }
 
+/* Pinyin and English gloss share one inline row so the reading rhythm is
+   `wèi bì · not necessarily` — easier to scan than a tracked-out pinyin
+   line stacked above a wrapped translation. */
 .closing-subtitle {
-  position: absolute;
-  /* Sit just under the mark — calc keeps a 2.5rem gap regardless of how
-     large the fluid CJK type scales. */
-  top: calc(50% + var(--type-display-cjk) / 2 + 2.5rem);
-  left: 0;
-  right: 0;
   padding: 0 2rem;
+  text-align: center;
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--type-base);
+  color: var(--ink-muted);
 }
 
 .closing-pinyin {
-  font-style: italic;
-  font-weight: 300;
-  font-size: var(--type-base);
-  letter-spacing: 0.22em;
-  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+}
+
+.closing-sep {
+  margin: 0 0.5rem;
+  color: var(--ink-faint);
 }
 
 .closing-gloss {
-  margin: 0.6rem auto 0;
-  font-style: italic;
-  font-weight: 300;
-  font-size: var(--type-base);
   letter-spacing: 0.04em;
-  color: var(--ink-muted);
-  max-width: 28ch;
-  text-wrap: balance;
 }
 
-.closing-origins {
-  position: absolute;
-  bottom: 3rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-style: italic;
-  font-weight: 400;
-  font-size: var(--type-sm);
-  letter-spacing: 0.22em;
-  text-transform: lowercase;
-  color: var(--ink-muted);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink-muted) 60%, transparent);
-  padding-bottom: 4px;
-  transition: color 0.3s ease, border-color 0.3s ease;
-}
+/* ---------- Origins (inline, scrolls in below the closing) ---------- */
 
-.closing-origins:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-/* ---------- /origins page ---------- */
-
-main.origins {
-  position: relative;
-  z-index: 1;
+/* The origins section is intentionally NOT a scroll-snap target. Once the
+   user scrolls past the closing's snap point, mandatory snap releases them
+   and they can read the prose freely. */
+.origins {
   max-width: 38rem;
   margin: 0 auto;
-  padding: 6rem 2rem 6rem;
+  padding: 8rem 2rem 8rem;
 }
 
 .origins header {
@@ -325,7 +259,7 @@ main.origins {
   text-align: center;
 }
 
-.origins h1 {
+.origins h2 {
   font-weight: 300;
   font-style: italic;
   font-size: var(--type-xl);
@@ -335,72 +269,45 @@ main.origins {
   color: var(--ink);
 }
 
-.origins-sub {
-  margin: 0;
-  font-style: italic;
-  font-weight: 300;
-  font-size: var(--type-sm);
-  letter-spacing: 0.14em;
-  text-transform: lowercase;
-  color: var(--ink-muted);
-}
-
-.origins section {
+.origins > section {
   margin-bottom: 2.75rem;
 }
 
-.origins section p {
-  font-size: var(--type-base);
+.origins > section p {
+  font-size: var(--type-prose);
   margin: 0 0 1rem;
   text-wrap: pretty;
 }
 
-.origins section p:last-child {
+.origins > section p:last-child {
   margin-bottom: 0;
 }
 
+/* The Daodejing source quote is the historical anchor of the whole page.
+   Let it break out of the body paragraph measure with negative horizontal
+   margins so the line sits visually wider than surrounding prose — the
+   quote and its translation read as a featured pair, not body text. */
 .origins blockquote {
-  margin: 1.75rem 0 1rem;
+  margin: 2.25rem -3rem 1.25rem;
   padding: 0;
   font-family: var(--font-noto-serif-tc), var(--font-spectral), serif;
-  font-size: 1.5rem;
-  letter-spacing: 0.05em;
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  letter-spacing: 0.08em;
   color: var(--ink);
   text-align: center;
-  line-height: 1.6;
+  line-height: 1.45;
 }
 
 .origins-gloss {
   text-align: center;
   color: var(--ink-muted);
-  font-size: var(--type-sm) !important;
+  font-size: clamp(1.1875rem, 1.6vw, 1.4375rem) !important;
+  margin: 1.25rem -3rem 0 !important;
+  text-wrap: balance;
 }
 
 .origins :where([lang="zh-Hant"]) {
   font-family: var(--font-noto-serif-tc), var(--font-spectral), serif;
-}
-
-.origins-nav {
-  margin-top: 5rem;
-  text-align: center;
-}
-
-.origins-nav a {
-  font-style: italic;
-  font-weight: 300;
-  font-size: var(--type-sm);
-  letter-spacing: 0.14em;
-  text-transform: lowercase;
-  color: var(--ink-faint);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink-faint) 30%, transparent);
-  padding-bottom: 2px;
-  transition: color 0.3s ease, border-color 0.3s ease;
-}
-
-.origins-nav a:hover {
-  color: var(--ink-muted);
-  border-color: var(--ink-muted);
 }
 
 /* ---------- Scroll-driven reveal (progressive enhancement) ---------- */
@@ -420,39 +327,12 @@ main.origins {
     animation-timeline: view();
     animation-range: entry 0% entry 55%;
   }
-
-  /* The closing mark and origins link are absolutely centered with their
-     own translate. Override so the rise animation keeps that centering
-     intact instead of clobbering it with a plain translateY. */
-  .closing-mark {
-    transform: translate(-50%, calc(-50% + 1.5rem));
-    animation-name: rise-mark;
-  }
-
-  .closing-origins {
-    transform: translate(-50%, 1.5rem);
-    animation-name: rise-origins;
-  }
 }
 
 @keyframes rise {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes rise-mark {
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%);
-  }
-}
-
-@keyframes rise-origins {
-  to {
-    opacity: 1;
-    transform: translateX(-50%);
   }
 }
 
@@ -463,13 +343,6 @@ main.origins {
       opacity: 1;
       transform: none;
       animation: none;
-    }
-    /* Restore the centering transforms that `transform: none` above wiped. */
-    .closing-mark {
-      transform: translate(-50%, -50%);
-    }
-    .closing-origins {
-      transform: translateX(-50%);
     }
   }
 }
