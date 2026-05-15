@@ -111,7 +111,7 @@ const structuredData = {
   isAccessibleForFree: true,
   isFamilyFriendly: true,
   datePublished: "2026-05-12",
-  dateModified: "2026-05-14",
+  dateModified: "2026-05-15",
   genre: ["Parable", "Folk wisdom", "Taoism", "Philosophy"],
   keywords: ALTERNATE_NAMES.join(", "),
   about: [
@@ -154,7 +154,11 @@ const structuredData = {
     "@type": "WebPage",
     "@id": SITE_URL,
   },
-  image: `${SITE_URL}/opengraph-image`,
+  // The og:image meta tag gets an automatic content-hash query param from
+  // Next.js's File Convention — this JSON-LD `image` is a separate URL used
+  // by Google's structured-data consumers, so we version it explicitly when
+  // the card changes so re-crawls pick up the new render.
+  image: `${SITE_URL}/opengraph-image?v=20260515`,
 };
 
 export default function RootLayout({

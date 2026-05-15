@@ -28,7 +28,7 @@ export default function Home() {
       <SnapToggle />
       <aside className="sr-only">
         <h1>Maybe — a Taoist parable</h1>
-        <p>
+        <p className="text-pretty">
           This page presents a modern English retelling of the classic
           Taoist parable variously known as “Maybe yes, maybe no,” “Maybe
           so, maybe not,” “The farmer and the horse,” “The Taoist farmer,”
@@ -53,7 +53,7 @@ export default function Home() {
             alt="Sumi-e ink brushwork of an old stooped man with a long staff"
             priority
           />
-          <p>
+          <p className="text-balance">
             There was once an old man who lived on the edge of the frontier.
           </p>
         </section>
@@ -63,11 +63,11 @@ export default function Home() {
             src="/illustrations/02-horse.png"
             alt="Sumi-e ink brushwork of a single horse mid-gallop"
           />
-          <p>One day, his horse ran away.</p>
+          <p className="text-balance">One day, his horse ran away.</p>
         </section>
 
         <section className="beat">
-          <p>
+          <p className="text-balance">
             <span className="neighbors">
               &ldquo;Such bad luck,&rdquo; the neighbors said.
             </span>
@@ -82,14 +82,14 @@ export default function Home() {
             src="/illustrations/03-many-horses.png"
             alt="Sumi-e ink brushwork of three horses moving together as a small herd"
           />
-          <p>
+          <p className="text-balance">
             The next morning, the horse returned&nbsp;— bringing with it
             three wild horses.
           </p>
         </section>
 
         <section className="beat">
-          <p>
+          <p className="text-balance">
             <span className="neighbors">
               &ldquo;How wonderful,&rdquo; the neighbors exclaimed.
             </span>
@@ -104,14 +104,14 @@ export default function Home() {
             src="/illustrations/04-falling-son.png"
             alt="Sumi-e ink brushwork of a figure mid-fall from a rearing horse"
           />
-          <p>
+          <p className="text-balance">
             The following day, his son tried to ride one of the wild horses. He
             was thrown, and broke his leg.
           </p>
         </section>
 
         <section className="beat">
-          <p>
+          <p className="text-balance">
             <span className="neighbors">
               &ldquo;What misfortune,&rdquo; said the neighbors.
             </span>
@@ -126,14 +126,14 @@ export default function Home() {
             src="/illustrations/05-officials.png"
             alt="Sumi-e ink brushwork of a column of military officials with conical hats and tall spears"
           />
-          <p>
+          <p className="text-balance">
             The day after, military officials came to draft young men into the
             army. Seeing the son&rsquo;s broken leg, they passed him by.
           </p>
         </section>
 
         <section className="beat">
-          <p>
+          <p className="text-balance">
             <span className="neighbors">
               &ldquo;How fortunate,&rdquo; the neighbors said.
             </span>
@@ -161,7 +161,7 @@ export default function Home() {
         </header>
 
         <section>
-          <p>
+          <p className="text-pretty">
             The parable is older than its English retellings. Its conceptual
             root is chapter 58 of the <em>Daodejing</em>:
           </p>
@@ -177,7 +177,7 @@ export default function Home() {
         </section>
 
         <section>
-          <p>
+          <p className="text-pretty">
             The earliest extant narrative form appears in chapter 18
             (<span lang="zh-Hant">人間訓</span>) of the <em>Huainanzi</em>, a
             Han-dynasty compendium presented at court around 139 BCE. In that
@@ -192,7 +192,7 @@ export default function Home() {
         </section>
 
         <section>
-          <p>
+          <p className="text-pretty">
             In Chinese the anecdote was later compressed into the proverb{" "}
             <span lang="zh-Hant">塞翁失馬</span> (&ldquo;the old man of the
             frontier lost his horse&rdquo;), often expanded as{" "}
@@ -202,7 +202,7 @@ export default function Home() {
         </section>
 
         <section>
-          <p>
+          <p className="text-pretty">
             The &ldquo;Chinese farmer&rdquo; who answers &ldquo;maybe&rdquo;
             is a 20th-century English retelling, most associated with Alan
             Watts. This page sits in that lineage — accessible, modern,
@@ -211,6 +211,18 @@ export default function Home() {
             echoing <span lang="zh-Hant">塞翁</span>.
           </p>
         </section>
+
+        <footer className="byline">
+          Site created by{" "}
+          <a href="https://pete.design" rel="author">
+            Pete
+          </a>{" "}
+          and{" "}
+          <a href="https://claude.ai" rel="external">
+            Claude
+          </a>
+          .
+        </footer>
       </section>
     </main>
   );

@@ -20,7 +20,7 @@
   --type-prose: clamp(1.1875rem, 1.6vw, 1.375rem); /* 19→22px — origins body; bridges base and lg so end-matter reads considered, not footnoted */
   --type-lg:   clamp(1.4375rem, 2.6vw, 1.875rem); /* beat prose — generous so it holds weight beside the ink illustrations */
   --type-xl:   clamp(2.25rem, 5vw, 3.5rem);    /* review h1 */
-  --type-display-cjk: clamp(6rem, 26vw, 18rem); /* closing mark — the page's single display moment; CJK glyphs are visually denser than Latin, so 18rem reads with the same poise that 22rem would in italic Spectral */
+  --type-display-cjk: clamp(6rem, 42vw, 26.25rem); /* closing mark — scales fluidly to ~90% of viewport width (2 CJK glyphs × ~1.08em w/ tracking ≈ 2.16em) and caps at 1000px viewport, so 未必 fills the screen as the page's single display moment */
 }
 
 @theme inline {
@@ -161,9 +161,9 @@ html {
   font-size: var(--type-lg);
   margin: 0;
   max-width: 38ch;
-  /* `pretty` prevents widows/orphans without forcing equal-length lines —
-     correct for narrative prose. `balance` is for ≤6-line titles. */
-  text-wrap: pretty;
+  /* Wrap behavior is driven by per-paragraph utility classes in page.tsx:
+     story beats use `text-balance` (short prose reads better with even line
+     lengths); origins prose uses `text-pretty` (avoids widows/orphans). */
 }
 
 /* Dialogue beats are short complete sentences ("How wonderful," / "Maybe.").
@@ -276,7 +276,6 @@ html {
 .origins > section p {
   font-size: var(--type-prose);
   margin: 0 0 1rem;
-  text-wrap: pretty;
 }
 
 .origins > section p:last-child {
@@ -291,11 +290,12 @@ html {
   margin: 2.25rem -3rem 1.25rem;
   padding: 0;
   font-family: var(--font-noto-serif-tc), var(--font-spectral), serif;
-  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  font-size: clamp(1.5rem, 4vw, 2.875rem);
   letter-spacing: 0.08em;
   color: var(--ink);
   text-align: center;
   line-height: 1.45;
+  white-space: nowrap;
 }
 
 .origins-gloss {
@@ -308,6 +308,31 @@ html {
 
 .origins :where([lang="zh-Hant"]) {
   font-family: var(--font-noto-serif-tc), var(--font-spectral), serif;
+}
+
+/* Quiet sign-off at the very end of the page. Sits below the last origins
+   section, separated by extra top margin so it reads as a colophon, not as
+   another paragraph in the lineage. */
+.byline {
+  margin-top: 4rem;
+  text-align: center;
+  font-size: var(--type-sm);
+  font-style: italic;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+}
+
+.byline a {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--ink-faint);
+}
+
+.byline a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
 }
 
 /* ---------- Scroll-driven reveal (progressive enhancement) ---------- */
